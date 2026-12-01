@@ -1,4 +1,4 @@
-﻿// Probe.Run();
+﻿//Probe.Run();
 
 // Hero yaroslav = new Hero("Ярослав", 100);
 // Hero anastasia = new Hero("Анастасия", 90);
@@ -18,27 +18,36 @@
 // guild.AddHero(alexander);
 // guild.AddHero(sergey);
 
-// List<Hero> members = guild.GetMembers();
 
-// Console.WriteLine($">>> {guild.Name}: перекличка <<<");
-// Console.WriteLine($"Участников: {guild.MemberCount}");
+// Console.WriteLine($">>> {guild.Name}: участников {guild.MemberCount} <<<");
+// Console.WriteLine();
 
+// QuestBoard board = new QuestBoard(guild);
 
-// if (members.Count > 0) {
-//     Console.WriteLine($"Первый: {members[0].Name}");
-//     Console.WriteLine($"Последний: {members[members.Count - 1]}");
+// Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
+// Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
+// Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
+
+// Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
+// Hero? assigned = floatQuest.AssignedHero;
+// if (assigned != null) {
+//     Console.WriteLine($"Исполнитель: {assigned.Name}");
 // }
+// Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
+
+
+// Console.WriteLine($"Завершение: {board.TryComplete(101)}");
+// Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
+// Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
+// Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+
 
 // Console.WriteLine();
-// foreach (Hero hero in members) {
-//     Console.WriteLine(hero.GetInfo());
-//     Console.WriteLine();
-// }
+// Console.WriteLine(floatQuest.GetInfo());
+// Console.WriteLine(sergey.GetInfo());
 
-// Hero? strongest = guild.FindStrongest();
-// if (strongest != null) {
-//     Console.WriteLine($"Самый здоровый: {strongest.Name} ({strongest.Health})");
-// }
+
+
 
 // Hero? found = guild.FindHeroByName(" аРтЁм ");
 // if (found != null) {
@@ -159,36 +168,63 @@
 //     }
 // }
 // пр 5
-Console.WriteLine("\n--- Каталог фильмов ---");
+// Console.WriteLine("\n--- Каталог фильмов ---");
 
-Movies demolition = new Movies("Разрушение", "Драма", 2015, 7.0);
-Movies life = new Movies("Живое", "Ужасы", 2017, 6.6);
+// Movies demolition = new Movies("Разрушение", "Драма", 2015, 7.0);
+// Movies life = new Movies("Живое", "Ужасы", 2017, 6.6);
+// Movies everest = new Movies("Эверест", "Приключения", 2015, 7.1);
+// Movies everestTwin = new Movies("  ЭВЕРЕСТ ", "Приключения", 2015, 7.1); // дубликат
+
+// MovieCatalog catalog = new MovieCatalog();
+
+// Console.WriteLine($"Добавление Разрушения: {catalog.AddMovie(demolition)}");
+// Console.WriteLine($"Добавление Живого: {catalog.AddMovie(life)}");
+// Console.WriteLine($"Добавление Эвереста: {catalog.AddMovie(everest)}");
+
+// Console.WriteLine($"Добавление дубликата Эвереста: {catalog.AddMovie(everestTwin)}");
+
+// Console.WriteLine($"Фильмов в каталоге: {catalog.MovieCount}"); 
+
+// Movies? found = catalog.FindMovieByName("  эверест  ");
+// if (found != null) {
+//     Console.WriteLine($"Найден по запросу « эверест »: {found.Name}");
+// }
+
+// Movies? notFound = catalog.FindMovieByName("Титаник");
+// if (notFound == null) {
+//     Console.WriteLine("Фильм «Титаник» в каталоге не найден (вернулся null).");
+// }
+
+// Console.WriteLine($"Удаление Живого: {catalog.RemoveMovie("Живое")}");
+// Console.WriteLine($"Удаление Титаника: {catalog.RemoveMovie("Титаник")}"); 
+
+// Console.WriteLine($"Фильмов в каталоге после удаления: {catalog.MovieCount}"); 
+
+// Console.WriteLine($"Фильмов с рейтингом от 7.0: {catalog.CountHighlyRated(7.0)}");
+
+//пр 6
+Console.WriteLine();
+Console.WriteLine(">>> Личный проект: прокат фильма <<<");
+
 Movies everest = new Movies("Эверест", "Приключения", 2015, 7.1);
-Movies everestTwin = new Movies("  ЭВЕРЕСТ ", "Приключения", 2015, 7.1); // дубликат
+Movies life = new Movies("Живое", "Ужасы", 2017, 3.0);
 
 MovieCatalog catalog = new MovieCatalog();
+catalog.AddMovie(everest);
+catalog.AddMovie(life);
 
-Console.WriteLine($"Добавление Разрушения: {catalog.AddMovie(demolition)}");
-Console.WriteLine($"Добавление Живого: {catalog.AddMovie(life)}");
-Console.WriteLine($"Добавление Эвереста: {catalog.AddMovie(everest)}");
+Console.WriteLine($"Рейтинг «Эвереста» до операции: {everest.Rating}");
 
-Console.WriteLine($"Добавление дубликата Эвереста: {catalog.AddMovie(everestTwin)}");
+Loan everestLoan = new Loan(1);
+Console.WriteLine($"Старт по «Эвересту»: {everestLoan.TryStart(everest)}");
+Console.WriteLine($"Старт по «Живому» (рейтинг ниже 5): {new Loan(2).TryStart(life)}");
 
-Console.WriteLine($"Фильмов в каталоге: {catalog.MovieCount}"); 
+Console.WriteLine($"Завершение: {everestLoan.TryFinish()}");
+Console.WriteLine($"Повторное завершение: {everestLoan.TryFinish()}");
 
-Movies? found = catalog.FindMovieByName("  эверест  ");
+Console.WriteLine($"Рейтинг «Эвереста» после операции: {everest.Rating}");
+
+Movies? found = catalog.FindMovieByName("Эверест");
 if (found != null) {
-    Console.WriteLine($"Найден по запросу « эверест »: {found.Name}");
+    Console.WriteLine($"Рейтинг из каталога: {found.Rating}");
 }
-
-Movies? notFound = catalog.FindMovieByName("Титаник");
-if (notFound == null) {
-    Console.WriteLine("Фильм «Титаник» в каталоге не найден (вернулся null).");
-}
-
-Console.WriteLine($"Удаление Живого: {catalog.RemoveMovie("Живое")}");
-Console.WriteLine($"Удаление Титаника: {catalog.RemoveMovie("Титаник")}"); 
-
-Console.WriteLine($"Фильмов в каталоге после удаления: {catalog.MovieCount}"); 
-
-Console.WriteLine($"Фильмов с рейтингом от 7.0: {catalog.CountHighlyRated(7.0)}");
