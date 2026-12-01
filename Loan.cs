@@ -1,16 +1,16 @@
 public class Loan {
     public int Id { get; private set; }
     public Movies? Movie { get; private set; }
-    public bool IsFinished { get; private set; }
+    public LoanStatus Status { get; private set; }
 
     public Loan(int id) {
         Id = id;
         Movie = null;
-        IsFinished = false;
+        Status = LoanStatus.Open;
     }
 
     public bool TryStart(Movies movie) {
-        if (IsFinished) {
+        if (Status != LoanStatus.Open) {
             return false;
         }
         if (Movie != null) {
@@ -21,11 +21,12 @@ public class Loan {
         }
 
         Movie = movie;
+        Status = LoanStatus.Active;
         return true;
     }
 
     public bool TryFinish() {
-        if (IsFinished) {
+        if (Status != LoanStatus.Active) {
             return false;
         }
 
@@ -35,7 +36,31 @@ public class Loan {
         }
 
         movie.AddScore(10);
-        IsFinished = true;
+        Status = LoanStatus.Returned;
         return true;
+    }
+
+    public bool TryCancel() {
+        if (Status != LoanStatus.Open && Status != LoanStatus.Active) {
+            return false;
+        }
+
+        Status = LoanStatus.Cancelled;
+        return true;
+    }
+
+    public string GetStatusText() {
+        switch (Status) {
+            case LoanStatus.Open:
+                return "открыта";
+            case LoanStatus.Active:
+                return "активна";
+            case LoanStatus.Returned:
+                return "завершена";
+            case LoanStatus.Cancelled:
+                return "отменена";
+            default:
+                return "неизвестно";
+        }
     }
 }
